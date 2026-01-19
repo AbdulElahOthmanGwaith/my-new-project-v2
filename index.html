@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة احترافية لتحويل ملفات DWG إلى PDF وإدارة المشاريع مع مساعد ذكي و GitHub">
+    <title>DWG Converter Pro - تحويل وإدارة المشاريع</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loading" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>جاري تحميل المنصة...</h3>
+            <p>تحضير بيئة العمل</p>
+        </div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fas fa-file-export"></i></span>
+                <span class="logo-text">DWG Pro</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#converter">المحول</a></li>
+                <li><a href="#batchProcessing">التحويل الجماعي</a></li>
+                <li><a href="#projects">المشاريع</a></li>
+                <li><a href="#ai-assistant">المساعد الذكي</a></li>
+                <li><a href="#gitlab">GitHub</a></li>
+                <li><a href="#settings">الإعدادات</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="تبديل المظهر">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="lang-toggle" id="langToggle" title="تبديل اللغة">
+                    <span class="lang-text">EN</span>
+                </button>
+                <button class="btn-login" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>تسجيل الدخول</span>
+                </button>
+                <div class="user-profile logged-in" id="userProfile" style="display: none;">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='25' fill='%23667eea'/%3E%3Ccircle cx='50' cy='110' r='55' fill='%23667eea'/%3E%3C/svg%3E" alt="المستخدم">
+                    <span class="user-name">أحمد محمد</span>
+                    <div class="user-dropdown">
+                        <a href="#profile"><i class="fas fa-user"></i> الملف الشخصي</a>
+                        <a href="#projects"><i class="fas fa-folder"></i> مشاريعي</a>
+                        <a href="#settings"><i class="fas fa-cog"></i> الإعدادات</a>
+                        <a href="#logout" class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القائمة الجانبية للجوال -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="#converter"><i class="fas fa-exchange-alt"></i> المحول</a></li>
+            <li><a href="#batchProcessing"><i class="fas fa-layer-group"></i> التحويل الجماعي</a></li>
+            <li><a href="#projects"><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+            <li><a href="#ai-assistant"><i class="fas fa-robot"></i> المساعد الذكي</a></li>
+            <li><a href="#gitlab"><i class="fab fa-gitlab"></i> GitHub</a></li>
+            <li><a href="#settings"><i class="fas fa-cog"></i> الإعدادات</a></li>
+        </ul>
+    </div>
+
+    <!-- قسم الرئيسية -->
+    <section class="hero" id="home">
+        <div class="hero-bg-elements">
+            <div class="bg-shape shape-1"></div>
+            <div class="bg-shape shape-2"></div>
+            <div class="bg-shape shape-3"></div>
+            <div class="bg-shape shape-4"></div>
+            <div class="bg-shape shape-5"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-bolt"></i>
+                    منصة تحويل وإدارة المشاريع الذكية
+                </div>
+                <h1 class="hero-title">
+                    حول ملفاتك بسهولة
+                    <span class="highlight">ودقة عالية</span>
+                </h1>
+                <p class="hero-description">
+                    منصة متكاملة لتحويل ملفات DWG إلى PDF مع أدوات إدارة المشاريع المتقدمة والمساعد الذكي GitHub. اجمع ملفاتك، حوّلها، وأديرها من مكان واحد.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-icon"><i class="fas fa-file-pdf"></i></span>
+                        <span class="stat-number" data-count="15000">0</span>
+                        <span class="stat-label">ملف محول</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon"><i class="fas fa-folder-open"></i></span>
+                        <span class="stat-number" data-count="2500">0</span>
+                        <span class="stat-label">مشروع</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon"><i class="fas fa-users"></i></span>
+                        <span class="stat-number" data-count="8500">0</span>
+                        <span class="stat-label">مستخدم</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon"><i class="fas fa-check-circle"></i></span>
+                        <span class="stat-number" data-count="99">0</span>
+                        <span class="stat-label">نسبة النجاح %</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#converter" class="btn btn-primary btn-large">
+                        <i class="fas fa-magic"></i>
+                        ابدأ التحويل الآن
+                    </a>
+                    <a href="#features" class="btn btn-secondary btn-large">
+                        <i class="fas fa-info-circle"></i>
+                        اعرف المزيد
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="preview-title">DWG Converter Pro</span>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-sidebar">
+                            <div class="sidebar-item active"></div>
+                            <div class="sidebar-item"></div>
+                            <div class="sidebar-item"></div>
+                            <div class="sidebar-item"></div>
+                        </div>
+                        <div class="preview-main">
+                            <div class="preview-card">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>مشروع_كامل.pdf</span>
+                                <span class="status done">مكتمل</span>
+                            </div>
+                            <div class="preview-card">
+                                <i class="fas fa-file-dwg"></i>
+                                <span>مخطط_التصميم.dwg</span>
+                                <span class="status processing">قيد المعالجة</span>
+                            </div>
+                            <div class="preview-card">
+                                <i class="fas fa-file-code"></i>
+                                <span>index.html</span>
+                                <span class="status synced">مزامنة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-elements">
+                    <div class="float-card card-1">
+                        <i class="fas fa-check"></i>
+                        <span>تم التحويل بنجاح</span>
+                    </div>
+                    <div class="float-card card-2">
+                        <i class="fas fa-sync"></i>
+                        <span>جاري المزامنة...</span>
+                    </div>
+                    <div class="float-card card-3">
+                        <i class="fas fa-robot"></i>
+                        <span>المساعد الذكي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>استمر للأسفل</span>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">المميزات</span>
+                <h2 class="section-title">كل ما تحتاجه في <span class="highlight">منصة واحدة</span></h2>
+                <p class="section-description">
+                    أدوات متكاملة لتحويل وإدارة مشاريعك بكفاءة عالية
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-export"></i>
+                    </div>
+                    <h3>تحويل DWG إلى PDF</h3>
+                    <p>حوّل ملفات AutoCAD إلى PDF بجودة عالية مع الحفاظ على جميع التفاصيل والطبقات</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> تحويل فوري وسريع</li>
+                        <li><i class="fas fa-check"></i> دعم جميع إصدارات DWG</li>
+                        <li><i class="fas fa-check"></i> جودة طباعة عالية الدقة</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-folder-tree"></i>
+                    </div>
+                    <h3>إدارة المشاريع</h3>
+                    <p>نظّم مشاريعك هيكلاً واضحاً مع دعم كامل لجميع أنواع الملفات والبيانات</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> هيكل مجلدات مرن</li>
+                        <li><i class="fas fa-check"></i> إصدارات متعددة</li>
+                        <li><i class="fas fa-check"></i> تتبع التغييرات</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>المساعد الذكي</h3>
+                    <p>مساعد ذكاء اصطناعي متقدم帮助你 في إدارة الملفات وتحليل المشاريع</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> تحليل ذكي للملفات</li>
+                        <li><i class="fas fa-check"></i> اقتراحات تلقائية</li>
+                        <li><i class="fas fa-check"></i> إجابات على استفساراتك</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fab fa-gitlab"></i>
+                    </div>
+                    <h3>تكامل GitHub</h3>
+                    <p>ربط مباشر مع GitHub لإدارة الكود والمشاريع بشكل متكامل</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> مزامنة تلقائية</li>
+                        <li><i class="fas fa-check"></i> إدارة المستودعات</li>
+                        <li><i class="fas fa-check"></i> CI/CD متكامل</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>تحميل جماعي</h3>
+                    <p>رفع وتحويل أعداد كبيرة من الملفات دفعة واحدة بكفاءة عالية</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Drag & Drop</li>
+                        <li><i class="fas fa-check"></i> ضغط تلقائي</li>
+                        <li><i class="fas fa-check"></i> سجل التحميلات</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>أمان متقدم</h3>
+                    <p>حماية شاملة لملفاتك مع تشفير وتخزين آمن</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> تشفير 256-بت</li>
+                        <li><i class="fas fa-check"></i> نسخ احتياطي</li>
+                        <li><i class="fas fa-check"></i> صلاحيات متقدمة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المحول -->
+    <section class="converter" id="converter">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">المحول</span>
+                <h2 class="section-title">حوّل ملفاتك <span class="highlight">بكل سهولة</span></h2>
+                <p class="section-description">
+                    اسحب وأفلت ملفاتك أو اخترها للبدء في التحويل الفوري
+                </p>
+            </div>
+            
+            <div class="converter-container">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>اسحب وأفلت الملفات هنا</h3>
+                    <p>أو انقر لاختيار الملفات</p>
+                    <div class="upload-info">
+                        <span><i class="fas fa-file"></i> صيغ مدعومة: DWG, DXF, DWF</span>
+                        <span><i class="fas fa-weight-hanging"></i> الحد الأقصى: 100 ميجابايت للملف</span>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept=".dwg,.dxf,.dwf" hidden>
+                </div>
+                
+                <div class="conversion-options">
+                    <h4><i class="fas fa-sliders-h"></i> خيارات التحويل</h4>
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <label>جودة الإخراج</label>
+                            <select id="qualitySelect">
+                                <option value="high">عالية (300 DPI)</option>
+                                <option value="medium" selected>متوسطة (150 DPI)</option>
+                                <option value="low">منخفضة (72 DPI)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>حجم الورق</label>
+                            <select id="paperSelect">
+                                <option value="a4">A4</option>
+                                <option value="a3">A3</option>
+                                <option value="a2">A2</option>
+                                <option value="a1">A1</option>
+                                <option value="custom">مخصص</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>اتجاه الصفحة</label>
+                            <select id="orientationSelect">
+                                <option value="portrait">عمودي</option>
+                                <option value="landscape" selected>أفقي</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>اللون</label>
+                            <select id="colorSelect">
+                                <option value="color">ملون</option>
+                                <option value="grayscale" selected>أبيض وأسود</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="files-list" id="filesList">
+                    <div class="files-header">
+                        <h4><i class="fas fa-file-alt"></i> الملفات المرفوعة</h4>
+                        <div class="files-actions">
+                            <button class="btn-action" id="clearAllBtn">
+                                <i class="fas fa-trash-alt"></i> حذف الكل
+                            </button>
+                            <button class="btn-action" id="convertAllBtn">
+                                <i class="fas fa-rocket"></i> تحويل الكل
+                            </button>
+                        </div>
+                    </div>
+                    <div class="files-container" id="filesContainer">
+                        <div class="empty-state">
+                            <i class="fas fa-folder-open"></i>
+                            <p>لم يتم رفع أي ملفات بعد</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المشاريع -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">المشاريع</span>
+                <h2 class="section-title">إدارة <span class="highlight">مشاريعك</span> بكفاءة</h2>
+                <p class="section-description">
+                    نظّم ملفاتك ومشاريعك في مكان واحد مع أدوات متقدمة للتحكم والمشاركة
+                </p>
+            </div>
+            
+            <div class="projects-dashboard">
+                <div class="projects-sidebar">
+                    <div class="sidebar-header">
+                        <h3><i class="fas fa-project-diagram"></i> المشاريع</h3>
+                        <button class="btn btn-primary btn-small" id="newProjectBtn">
+                            <i class="fas fa-plus"></i> مشروع جديد
+                        </button>
+                    </div>
+                    <div class="projects-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="بحث في المشاريع..." id="projectSearch">
+                    </div>
+                    <div class="projects-filters">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="active">نشط</button>
+                        <button class="filter-btn" data-filter="completed">مكتمل</button>
+                        <button class="filter-btn" data-filter="archived">مؤرشف</button>
+                    </div>
+                    <div class="projects-list" id="projectsList">
+                        <div class="project-item active" data-project="1">
+                            <div class="project-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="project-info">
+                                <h4>مشروع المباني السكنية</h4>
+                                <p>15 ملف • آخر تعديل اليوم</p>
+                            </div>
+                        </div>
+                        <div class="project-item" data-project="2">
+                            <div class="project-icon">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <div class="project-info">
+                                <h4>مشروع الطرق والجسور</h4>
+                                <p>8 ملفات • آخر تعديل أمس</p>
+                            </div>
+                        </div>
+                        <div class="project-item" data-project="3">
+                            <div class="project-icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="project-info">
+                                <h4>مشروع المصنع</h4>
+                                <p>23 ملف • آخر تعديل قبل يومين</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="projects-main">
+                    <div class="project-header">
+                        <div class="project-title">
+                            <h2><i class="fas fa-building"></i> مشروع المباني السكنية</h2>
+                            <div class="project-meta">
+                                <span><i class="fas fa-folder"></i> 15 ملف</span>
+                                <span><i class="fas fa-calendar"></i> تاريخ الإنشاء: 15/01/2026</span>
+                                <span><i class="fas fa-user"></i> أحمد محمد</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i> تصدير
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-share-alt"></i> مشاركة
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-toolbar">
+                        <button class="toolbar-btn" id="uploadFileBtn">
+                            <i class="fas fa-cloud-upload-alt"></i> رفع ملف
+                        </button>
+                        <button class="toolbar-btn" id="newFolderBtn">
+                            <i class="fas fa-folder-plus"></i> مجلد جديد
+                        </button>
+                        <button class="toolbar-btn" id="convertFilesBtn">
+                            <i class="fas fa-exchange-alt"></i> تحويل الكل
+                        </button>
+                        <div class="toolbar-spacer"></div>
+                        <button class="toolbar-btn" id="gridViewBtn">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="toolbar-btn" id="listViewBtn">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="project-breadcrumb">
+                        <a href="#"><i class="fas fa-home"></i></a>
+                        <span>/</span>
+                        <a href="#">المشاريع</a>
+                        <span>/</span>
+                        <span class="current">مشروع المباني السكنية</span>
+                    </div>
+                    
+                    <div class="project-files" id="projectFiles">
+                        <div class="file-card" data-type="folder">
+                            <div class="file-icon folder">
+                                <i class="fas fa-folder"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>الرسومات المعمارية</h4>
+                                <p>5 ملفات</p>
+                            </div>
+                        </div>
+                        <div class="file-card" data-type="folder">
+                            <div class="file-icon folder">
+                                <i class="fas fa-folder"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>الرسومات الإنشائية</h4>
+                                <p>3 ملفات</p>
+                            </div>
+                        </div>
+                        <div class="file-card" data-type="dwg">
+                            <div class="file-icon dwg">
+                                <i class="fas fa-file-code"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>المخطط الرئيسي.dwg</h4>
+                                <p>2.5 MB</p>
+                            </div>
+                            <div class="file-actions">
+                                <button class="action-btn" title="تحويل">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                                <button class="action-btn" title="تحميل">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="action-btn" title="مشاركة">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="file-card" data-type="pdf">
+                            <div class="file-icon pdf">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>الواجهة الشرقية.pdf</h4>
+                                <p>1.8 MB</p>
+                            </div>
+                            <div class="file-status converted">
+                                <i class="fas fa-check"></i> محول
+                            </div>
+                        </div>
+                        <div class="file-card" data-type="dwg">
+                            <div class="file-icon dwg">
+                                <i class="fas fa-file-code"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>مخطط الكهربائية.dwg</h4>
+                                <p>1.2 MB</p>
+                            </div>
+                            <div class="file-actions">
+                                <button class="action-btn" title="تحويل">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                                <button class="action-btn" title="تحميل">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="action-btn" title="مشاركة">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المساعد الذكي -->
+    <section class="ai-assistant" id="ai-assistant">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">المساعد الذكي</span>
+                <h2 class="section-title">مساعدك الذكي <span class="highlight">للعمل بكفاءة</span></h2>
+                <p class="section-description">
+                    ذكاء اصطناعي متقدم لمساعدتك في إدارة الملفات وتحليل المشاريع والإجابة على استفساراتك
+                </p>
+            </div>
+            
+            <div class="ai-container">
+                <div class="ai-sidebar">
+                    <h3><i class="fas fa-robot"></i> قدرات المساعد</h3>
+                    <div class="ai-features">
+                        <div class="ai-feature active" data-feature="analysis">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>تحليل الملفات</span>
+                        </div>
+                        <div class="ai-feature" data-feature="organization">
+                            <i class="fas fa-sitemap"></i>
+                            <span>تنظيم المشاريع</span>
+                        </div>
+                        <div class="ai-feature" data-feature="conversion">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>اقتراح التحويل</span>
+                        </div>
+                        <div class="ai-feature" data-feature="git">
+                            <i class="fab fa-gitlab"></i>
+                            <span>إدارة GitHub</span>
+                        </div>
+                        <div class="ai-feature" data-feature="qa">
+                            <i class="fas fa-question-circle"></i>
+                            <span>الإجابة على الأسئلة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-suggestions">
+                        <h4>اقتراحات سريعة</h4>
+                        <div class="suggestion-chip" data-prompt="تحليل الملفات الكبيرة في المشروع الحالي">
+                            <i class="fas fa-search"></i> تحليل الملفات الكبيرة
+                        </div>
+                        <div class="suggestion-chip" data-prompt="تنظيم الملفات حسب النوع">
+                            <i class="fas fa-sort"></i> تنظيم حسب النوع
+                        </div>
+                        <div class="suggestion-chip" data-prompt="إنشاء نسخة احتياطية">
+                            <i class="fas fa-save"></i> إنشاء نسخة احتياطية
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-chat">
+                    <div class="chat-header">
+                        <div class="chat-status">
+                            <span class="status-dot online"></span>
+                            <span>المساعد الذكي متصل</span>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn-icon" title="إعدادات المحادثة">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <button class="btn-icon" title="مسح المحادثة">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>مرحباً! أنا المساعد الذكي الخاص بك. كيف يمكنني مساعدتك اليوم؟</p>
+                                <span class="message-time">الآن</span>
+                            </div>
+                        </div>
+                        <div class="message user">
+                            <div class="message-content">
+                                <p>أريد تحليل مشروع المباني السكنية</p>
+                                <span class="message-time">الآن</span>
+                            </div>
+                        </div>
+                        <div class="message bot">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>تم تحليل مشروع المباني السكنية بنجاح!</p>
+                                <div class="analysis-result">
+                                    <div class="analysis-item">
+                                        <i class="fas fa-file"></i>
+                                        <div class="item-details">
+                                            <strong>إجمالي الملفات:</strong> 15
+                                        </div>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <i class="fas fa-folder"></i>
+                                        <div class="item-details">
+                                            <strong>المجلدات:</strong> 2
+                                        </div>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <i class="fas fa-exchange-alt"></i>
+                                        <div class="item-details">
+                                            <strong>ملفات DWG:</strong> 8 (قابلة للتحويل)
+                                        </div>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <div class="item-details">
+                                            <strong>ملفات PDF:</strong> 5
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="message-time">الآن</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" placeholder="اكتب سؤالك هنا..." id="chatInput">
+                        <button class="btn-send" id="sendMessageBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <button class="btn-voice" title="إدخال صوتي">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التحويل الجماعي -->
+    <section class="batch-processing" id="batchProcessing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">تحويل جماعي</span>
+                <h2 class="section-title">تحويل <span class="highlight">متعدد الملفات</span> بكفاءة</h2>
+                <p class="section-description">
+                    حوّل عشرات أو مئات الملفات دفعة واحدة مع متابعة حالة التحويل ومزامنة GitHub التلقائية
+                </p>
+            </div>
+            
+            <div class="batch-container">
+                <div class="batch-drop-zone" id="batchDropZone">
+                    <div class="batch-drop-content">
+                        <i class="fas fa-layer-group"></i>
+                        <h3>إسحب الملفات هنا للتحويل الجماعي</h3>
+                        <p>يمكنك رفع حتى 100 ملف دفعة واحدة</p>
+                        <div class="batch-info">
+                            <span><i class="fas fa-check-circle"></i> ضغط تلقائي للملفات</span>
+                            <span><i class="fas fa-check-circle"></i> حفظ الهيكل الأصلي</span>
+                            <span><i class="fas fa-check-circle"></i> مزامنة GitHub</span>
+                        </div>
+                    </div>
+                    <input type="file" id="batchFileInput" multiple accept=".dwg,.dxf,.dwf" hidden>
+                </div>
+                
+                <div class="batch-options">
+                    <h4><i class="fas fa-cogs"></i> إعدادات التحويل الجماعي</h4>
+                    <div class="batch-options-grid">
+                        <div class="batch-option">
+                            <label>جودة الإخراج</label>
+                            <select id="batchQuality">
+                                <option value="high">عالية (300 DPI)</option>
+                                <option value="medium" selected>متوسطة (150 DPI)</option>
+                                <option value="low">منخفضة (72 DPI)</option>
+                            </select>
+                        </div>
+                        <div class="batch-option">
+                            <label>حجم الورق</label>
+                            <select id="batchPaper">
+                                <option value="a4">A4</option>
+                                <option value="a3">A3</option>
+                                <option value="a2">A2</option>
+                                <option value="a1">A1</option>
+                                <option value="original">الحجم الأصلي</option>
+                            </select>
+                        </div>
+                        <div class="batch-option">
+                            <label>اتجاه الصفحة</label>
+                            <select id="batchOrientation">
+                                <option value="portrait">عمودي</option>
+                                <option value="landscape" selected>أفقي</option>
+                                <option value="auto">تلقائي</option>
+                            </select>
+                        </div>
+                        <div class="batch-option">
+                            <label>الإجراء بعد التحويل</label>
+                            <select id="batchAction">
+                                <option value="download" selected>تحميل تلقائي</option>
+                                <option value="gitlab">رفع إلى GitHub</option>
+                                <option value="both">تحميل ورفع</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="batch-progress-section">
+                    <div class="batch-progress-header">
+                        <h4><i class="fas fa-tasks"></i> تقدم التحويل</h4>
+                        <div class="batch-stats">
+                            <span class="batch-stat">
+                                <i class="fas fa-file"></i>
+                                <span id="batchTotal">0</span> إجمالي
+                            </span>
+                            <span class="batch-stat completed">
+                                <i class="fas fa-check"></i>
+                                <span id="batchCompleted">0</span> مكتمل
+                            </span>
+                            <span class="batch-stat pending">
+                                <i class="fas fa-clock"></i>
+                                <span id="batchPending">0</span> معلقة
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="batch-progress-bar">
+                        <div class="batch-progress-fill" id="batchProgressFill"></div>
+                        <span class="batch-progress-text" id="batchProgressText">0%</span>
+                    </div>
+                </div>
+                
+                <div class="batch-files-list" id="batchFilesList">
+                    <div class="batch-files-header">
+                        <h5>الملفات المضافة</h5>
+                        <div class="batch-files-actions">
+                            <button class="batch-btn" id="clearBatchBtn">
+                                <i class="fas fa-trash-alt"></i> حذف الكل
+                            </button>
+                            <button class="batch-btn primary" id="startBatchBtn">
+                                <i class="fas fa-play"></i> بدء التحويل
+                            </button>
+                        </div>
+                    </div>
+                    <div class="batch-files-container" id="batchFilesContainer">
+                        <div class="batch-empty-state">
+                            <i class="fas fa-folder-plus"></i>
+                            <p>لم يتم إضافة ملفات بعد</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="gitlab-section" id="gitlab">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">GitHub</span>
+                <h2 class="section-title">تكامل <span class="highlight">GitHub</span> المتكامل</h2>
+                <p class="section-description">
+                    ربط مباشر مع GitHub لإدارة الكود والمستودعات مع ميزات CI/CD المتقدمة
+                </p>
+            </div>
+            
+            <div class="gitlab-container">
+                <div class="gitlab-header">
+                    <div class="gitlab-status">
+                        <span class="status-indicator connected">
+                            <i class="fas fa-check-circle"></i>
+                            متصل بـ GitHub
+                        </span>
+                        <span class="gitlab-url">https://gitlab.com/dwg-projects</span>
+                    </div>
+                    <div class="gitlab-actions">
+                        <button class="btn btn-secondary" id="disconnectGitlab">
+                            <i class="fas fa-unlink"></i> فصل الاتصال
+                        </button>
+                        <button class="btn btn-primary" id="refreshGitlab">
+                            <i class="fas fa-sync-alt"></i> تحديث
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="gitlab-dashboard">
+                    <div class="gitlab-sidebar">
+                        <div class="gitlab-menu">
+                            <button class="menu-item active" data-tab="repositories">
+                                <i class="fas fa-code"></i> المستودعات
+                            </button>
+                            <button class="menu-item" data-tab="pipelines">
+                                <i class="fas fa-stream"></i> Pipelines
+                            </button>
+                            <button class="menu-item" data-tab="merge-requests">
+                                <i class="fas fa-code-branch"></i> Merge Requests
+                            </button>
+                            <button class="menu-item" data-tab="issues">
+                                <i class="fas fa-exclamation-circle"></i> Issues
+                            </button>
+                            <button class="menu-item" data-tab="settings">
+                                <i class="fas fa-cog"></i> الإعدادات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="gitlab-main">
+                        <div class="tab-content active" id="repositories">
+                            <div class="content-header">
+                                <h3><i class="fas fa-code"></i> المستودعات</h3>
+                                <button class="btn btn-primary btn-small" id="newRepositoryBtn">
+                                    <i class="fas fa-plus"></i> مستودع جديد
+                                </button>
+                            </div>
+                            <div class="repositories-list">
+                                <div class="repository-card">
+                                    <div class="repo-icon">
+                                        <i class="fab fa-gitlab"></i>
+                                    </div>
+                                    <div class="repo-info">
+                                        <h4>building-plans-dwg</h4>
+                                        <p>مستودع رسومات المباني السكنية</p>
+                                        <div class="repo-stats">
+                                            <span><i class="fas fa-code-branch"></i> 3 branches</span>
+                                            <span><i class="fas fa-tag"></i> 12 tags</span>
+                                            <span><i class="fas fa-history"></i> آخر تحديث: اليوم</span>
+                                        </div>
+                                    </div>
+                                    <div class="repo-actions">
+                                        <button class="btn btn-secondary btn-small">
+                                            <i class="fas fa-clone"></i> Clone
+                                        </button>
+                                        <button class="btn btn-primary btn-small">
+                                            <i class="fas fa-external-link-alt"></i> فتح
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="repository-card">
+                                    <div class="repo-icon">
+                                        <i class="fab fa-gitlab"></i>
+                                    </div>
+                                    <div class="repo-info">
+                                        <h4>infrastructure-maps</h4>
+                                        <p>مستودع خرائط البنية التحتية</p>
+                                        <div class="repo-stats">
+                                            <span><i class="fas fa-code-branch"></i> 5 branches</span>
+                                            <span><i class="fas fa-tag"></i> 8 tags</span>
+                                            <span><i class="fas fa-history"></i> آخر تحديث: أمس</span>
+                                        </div>
+                                    </div>
+                                    <div class="repo-actions">
+                                        <button class="btn btn-secondary btn-small">
+                                            <i class="fas fa-clone"></i> Clone
+                                        </button>
+                                        <button class="btn btn-primary btn-small">
+                                            <i class="fas fa-external-link-alt"></i> فتح
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="repository-card">
+                                    <div class="repo-icon">
+                                        <i class="fab fa-gitlab"></i>
+                                    </div>
+                                    <div class="repo-info">
+                                        <h4>pdf-exports</h4>
+                                        <p>مستودع ملفات PDF المصدرة</p>
+                                        <div class="repo-stats">
+                                            <span><i class="fas fa-code-branch"></i> 2 branches</span>
+                                            <span><i class="fas fa-tag"></i> 25 tags</span>
+                                            <span><i class="fas fa-history"></i> آخر تحديث: قبل ساعة</span>
+                                        </div>
+                                    </div>
+                                    <div class="repo-actions">
+                                        <button class="btn btn-secondary btn-small">
+                                            <i class="fas fa-clone"></i> Clone
+                                        </button>
+                                        <button class="btn btn-primary btn-small">
+                                            <i class="fas fa-external-link-alt"></i> فتح
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="pipelines">
+                            <div class="content-header">
+                                <h3><i class="fas fa-stream"></i> Pipelines</h3>
+                            </div>
+                            <div class="pipelines-list">
+                                <div class="pipeline-card">
+                                    <div class="pipeline-status success">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="pipeline-info">
+                                        <h4>#145 - تحويل ملفات DWG</h4>
+                                        <p>master branch • تم التحديث منذ 2 ساعة</p>
+                                    </div>
+                                    <div class="pipeline-stages">
+                                        <span class="stage done">Build</span>
+                                        <span class="stage done">Test</span>
+                                        <span class="stage done">Deploy</span>
+                                    </div>
+                                </div>
+                                <div class="pipeline-card">
+                                    <div class="pipeline-status running">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </div>
+                                    <div class="pipeline-info">
+                                        <h4>#146 - تصدير PDF</h4>
+                                        <p>develop branch • جاري التشغيل...</p>
+                                    </div>
+                                    <div class="pipeline-stages">
+                                        <span class="stage done">Build</span>
+                                        <span class="stage running">Test</span>
+                                        <span class="stage pending">Deploy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="merge-requests">
+                            <div class="content-header">
+                                <h3><i class="fas fa-code-branch"></i> Merge Requests</h3>
+                            </div>
+                            <div class="merge-requests-list">
+                                <div class="merge-request">
+                                    <div class="mr-status open">
+                                        <i class="fas fa-code-branch"></i> مفتوح
+                                    </div>
+                                    <div class="mr-info">
+                                        <h4>تحديث الرسومات المعمارية</h4>
+                                        <p>#12 • تم الإنشاء بواسطة أحمد • قبل 3 ساعات</p>
+                                    </div>
+                                    <div class="mr-meta">
+                                        <span><i class="fas fa-comment"></i> 3 تعليقات</span>
+                                        <span><i class="fas fa-clock"></i> في المراجعة</span>
+                                    </div>
+                                </div>
+                                <div class="merge-request">
+                                    <div class="mr-status merged">
+                                        <i class="fas fa-code-branch"></i> دمج
+                                    </div>
+                                    <div class="mr-info">
+                                        <h4>إضافة مخططات الكهرباء</h4>
+                                        <p>#11 • تم الإنشاء بواسطة سارة • قبل يوم</p>
+                                    </div>
+                                    <div class="mr-meta">
+                                        <span><i class="fas fa-comment"></i> 5 تعليقات</span>
+                                        <span><i class="fas fa-check"></i> تم الدمج</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="issues">
+                            <div class="content-header">
+                                <h3><i class="fas fa-exclamation-circle"></i> Issues</h3>
+                                <button class="btn btn-primary btn-small" id="newIssueBtn">
+                                    <i class="fas fa-plus"></i> Issue جديد
+                                </button>
+                            </div>
+                            <div class="issues-list">
+                                <div class="issue-card">
+                                    <div class="issue-priority high">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="issue-info">
+                                        <h4>مشكلة في تحويل الملفات الكبيرة</h4>
+                                        <p>#25 • تم الإبلاغ بواسطة أحمد • قبل ساعة</p>
+                                    </div>
+                                    <div class="issue-labels">
+                                        <span class="label bug">Bug</span>
+                                        <span class="label priority-high">أولوية عالية</span>
+                                    </div>
+                                </div>
+                                <div class="issue-card">
+                                    <div class="issue-priority medium">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                    </div>
+                                    <div class="issue-info">
+                                        <h4>اقتراح تحسين الأداء</h4>
+                                        <p>#24 • تم الإبلاغ بواسطة سارة • قبل يوم</p>
+                                    </div>
+                                    <div class="issue-labels">
+                                        <span class="label enhancement">تحسين</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="settings">
+                            <div class="content-header">
+                                <h3><i class="fas fa-cog"></i> إعدادات GitHub</h3>
+                            </div>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>رابط GitHub</label>
+                                    <input type="text" value="https://gitlab.com" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Access Token</label>
+                                    <input type="password" value="••••••••••••••••" readonly>
+                                    <button class="btn btn-secondary btn-small">تحديث</button>
+                                </div>
+                                <div class="form-group">
+                                    <label>المجموعة الافتراضية</label>
+                                    <input type="text" value="dwg-projects">
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked> مزامنة تلقائية
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked> إشعارات الـ Pipeline
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم GitHub -->
+    <section class="settings" id="settings">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">الإعدادات</span>
+                <h2 class="section-title">خصيص <span class="highlight">تجربتك</span></h2>
+                <p class="section-description">
+                    تخصيص المنصة حسب تفضيلاتك واحتياجاتك
+                </p>
+            </div>
+            
+            <div class="settings-container">
+                <div class="settings-sidebar">
+                    <button class="settings-tab active" data-settings="general">
+                        <i class="fas fa-cog"></i> عام
+                    </button>
+                    <button class="settings-tab" data-settings="conversion">
+                        <i class="fas fa-exchange-alt"></i> التحويل
+                    </button>
+                    <button class="settings-tab" data-settings="storage">
+                        <i class="fas fa-cloud"></i> التخزين
+                    </button>
+                    <button class="settings-tab" data-settings="notifications">
+                        <i class="fas fa-bell"></i> الإشعارات
+                    </button>
+                    <button class="settings-tab" data-settings="security">
+                        <i class="fas fa-shield-alt"></i> الأمان
+                    </button>
+                    <button class="settings-tab" data-settings="download">
+                        <i class="fas fa-file-archive"></i> التحميل
+                    </button>
+                    <button class="settings-tab" data-settings="stats">
+                        <i class="fas fa-chart-bar"></i> الإحصائيات
+                    </button>
+                    <button class="settings-tab" data-settings="cloud">
+                        <i class="fas fa-cloud"></i> السحابة
+                    </button>
+                    <button class="settings-tab" data-settings="api">
+                        <i class="fas fa-code"></i> API
+                    </button>
+                    <button class="settings-tab" data-settings="integrations">
+                        <i class="fab fa-gitlab"></i> GitHub
+                    </button>
+                </div>
+                
+                <div class="settings-content">
+                    <div class="settings-panel active" id="general">
+                        <h3><i class="fas fa-cog"></i> الإعدادات العامة</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>اللغة</h4>
+                                    <p>اختر لغة الواجهة</p>
+                                </div>
+                                <select class="setting-control">
+                                    <option value="ar" selected>العربية</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>المظهر</h4>
+                                    <p>اختر مظهر الواجهة</p>
+                                </div>
+                                <select class="setting-control">
+                                    <option value="light" selected>فاتح</option>
+                                    <option value="dark">داكن</option>
+                                    <option value="system">تلقائي</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>المنطقة الزمنية</h4>
+                                    <p>اختر منطقتك الزمنية</p>
+                                </div>
+                                <select class="setting-control">
+                                    <option value="Asia/Riyadh" selected>الرياض (UTC+3)</option>
+                                    <option value="Asia/Dubai">دبي (UTC+4)</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="conversion">
+                        <h3><i class="fas fa-exchange-alt"></i> إعدادات التحويل</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>الجودة الافتراضية</h4>
+                                    <p>جودة الإخراج الافتراضية</p>
+                                </div>
+                                <select class="setting-control">
+                                    <option value="high">عالية (300 DPI)</option>
+                                    <option value="medium" selected>متوسطة (150 DPI)</option>
+                                    <option value="low">منخفضة (72 DPI)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>حفظ الملفات المصدر</h4>
+                                    <p>الاحتفاظ بالملفات الأصلية بعد التحويل</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>تحويل تلقائي</h4>
+                                    <p>تحويل الملفات تلقائياً عند الرفع</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="storage">
+                        <h3><i class="fas fa-cloud"></i> إعدادات التخزين</h3>
+                        <div class="settings-group">
+                            <div class="storage-info">
+                                <div class="storage-used">
+                                    <span class="used">45.2 GB</span>
+                                    <span class="total">من 100 GB</span>
+                                </div>
+                                <div class="storage-bar">
+                                    <div class="storage-fill" style="width: 45.2%"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>مزود التخزين</h4>
+                                    <p>اختر مزود التخزين السحابي</p>
+                                </div>
+                                <select class="setting-control">
+                                    <option value="local" selected>محلي</option>
+                                    <option value="dropbox">Dropbox</option>
+                                    <option value="google">Google Drive</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>النسخ الاحتياطي التلقائي</h4>
+                                    <p>إنشاء نسخ احتياطية تلقائية</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="notifications">
+                        <h3><i class="fas fa-bell"></i> إعدادات الإشعارات</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>إشعارات البريد الإلكتروني</h4>
+                                    <p>تلقي إشعارات عبر البريد الإلكتروني</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>إشعارات إتمام التحويل</h4>
+                                    <p>إشعار عند انتهاء التحويل</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>إشعارات GitHub</h4>
+                                    <p>إشعار بحدث في GitHub</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="security">
+                        <h3><i class="fas fa-shield-alt"></i> إعدادات الأمان</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>التحقق الثنائي (2FA)</h4>
+                                    <p>تفعيل التحقق الثنائي</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>جلسات نشطة</h4>
+                                    <p>إدارة الجلسات النشطة</p>
+                                </div>
+                                <button class="btn btn-secondary btn-small">عرض</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>تغيير كلمة المرور</h4>
+                                    <p>تغيير كلمة المرور الخاصة بك</p>
+                                </div>
+                                <button class="btn btn-secondary btn-small">تغيير</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="download">
+                        <h3><i class="fas fa-file-archive"></i> تحميل المشروع</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>تحميل كود المصدر</h4>
+                                    <p>تحميل جميع ملفات المشروع بصيغة ZIP</p>
+                                </div>
+                                <button class="btn btn-primary" id="downloadSourceBtn">
+                                    <i class="fas fa-download"></i> تحميل
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>تحميل الملفات المضافة</h4>
+                                    <p>ضغط وتجميع جميع الملفات المرفوعة</p>
+                                </div>
+                                <button class="btn btn-secondary" id="downloadFilesBtn">
+                                    <i class="fas fa-file-archive"></i> ضغط
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>ملفات المشروع</h4>
+                                    <p>الملفات المتاحة للتحميل</p>
+                                </div>
+                                <div class="source-files-list" id="sourceFilesList">
+                                    <div class="source-file-item">
+                                        <i class="fab fa-html5"></i>
+                                        <span>index.html</span>
+                                        <span class="file-size">45 KB</span>
+                                    </div>
+                                    <div class="source-file-item">
+                                        <i class="fab fa-css3"></i>
+                                        <span>styles.css</span>
+                                        <span class="file-size">180 KB</span>
+                                    </div>
+                                    <div class="source-file-item">
+                                        <i class="fab fa-js"></i>
+                                        <span>script.js</span>
+                                        <span class="file-size">52 KB</span>
+                                    </div>
+                                    <div class="source-file-item">
+                                        <i class="fas fa-file-code"></i>
+                                        <span>manifest.json</span>
+                                        <span class="file-size">1 KB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="stats">
+                        <h3><i class="fas fa-chart-bar"></i> الإحصائيات</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon blue">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>15,000+</h4>
+                                    <p>ملفات محولة</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon green">
+                                    <i class="fas fa-folder-open"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>2,500+</h4>
+                                    <p>مشروع</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon purple">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>8,500+</h4>
+                                    <p>مستخدم</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon orange">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>99.9%</h4>
+                                    <p>نسبة النجاح</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="usage-chart">
+                            <h4><i class="fas fa-chart-line"></i> استخدام المنصة</h4>
+                            <div class="chart-placeholder">
+                                <div class="chart-bars">
+                                    <div class="chart-bar" style="height: 60%"><span>يناير</span></div>
+                                    <div class="chart-bar" style="height: 75%"><span>فبراير</span></div>
+                                    <div class="chart-bar" style="height: 45%"><span>مارس</span></div>
+                                    <div class="chart-bar" style="height: 90%"><span>أبريل</span></div>
+                                    <div class="chart-bar" style="height: 80%"><span>مايو</span></div>
+                                    <div class="chart-bar" style="height: 95%"><span>يونيو</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="cloud">
+                        <h3><i class="fas fa-cloud"></i> الإعدادات السحابية</h3>
+                        <div class="settings-group">
+                            <div class="cloud-storage-item">
+                                <div class="cloud-icon">
+                                    <i class="fab fa-google-drive"></i>
+                                </div>
+                                <div class="cloud-info">
+                                    <h4>Google Drive</h4>
+                                    <p>15 GB متاح • 5.2 GB مستخدم</p>
+                                    <div class="storage-progress">
+                                        <div class="storage-progress-bar" style="width: 35%"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary btn-small">إدارة</button>
+                            </div>
+                            <div class="cloud-storage-item">
+                                <div class="cloud-icon dropbox">
+                                    <i class="fab fa-dropbox"></i>
+                                </div>
+                                <div class="cloud-info">
+                                    <h4>Dropbox</h4>
+                                    <p>2 TB متاح • 125 GB مستخدم</p>
+                                    <div class="storage-progress">
+                                        <div class="storage-progress-bar" style="width: 6%"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-small">ربط</button>
+                            </div>
+                            <div class="cloud-storage-item">
+                                <div class="cloud-icon one-drive">
+                                    <i class="fab fa-microsoft"></i>
+                                </div>
+                                <div class="cloud-info">
+                                    <h4>OneDrive</h4>
+                                    <p>5 TB متاح • غير متصل</p>
+                                    <div class="storage-progress">
+                                        <div class="storage-progress-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-small">ربط</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="api">
+                        <h3><i class="fas fa-code"></i> إعدادات API</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>مفتاح API</h4>
+                                    <p>مفتاح الوصول للـ API الخارجي</p>
+                                </div>
+                                <div class="api-key-container">
+                                    <input type="password" value="sk-xxxx-xxxx-xxxx-xxxx" readonly id="apiKeyInput">
+                                    <button class="btn-icon" id="toggleApiKey" title="إظهار/إخفاء">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-icon" id="copyApiKey" title="نسخ">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>حالة API</h4>
+                                    <p>حالة الخدمة والاتصال</p>
+                                </div>
+                                <span class="api-status connected">
+                                    <i class="fas fa-check-circle"></i> متصل
+                                </span>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>حد الاستخدام اليومي</h4>
+                                    <p>الطلبات المتبقية اليوم</p>
+                                </div>
+                                <div class="usage-limit">
+                                    <span class="used">847</span>
+                                    <span class="separator">/</span>
+                                    <span class="total">1000</span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>الـ Webhook</h4>
+                                    <p>رابط الاستجابة التلقائية</p>
+                                </div>
+                                <input type="text" placeholder="https://your-server.com/webhook" class="setting-control">
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>سجل الاستخدام</h4>
+                                    <p>آخر 10 طلبات API</p>
+                                </div>
+                                <button class="btn btn-secondary btn-small">عرض السجل</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="integrations">
+                        <h3><i class="fas fa-plug"></i> التكاملات</h3>
+                        <div class="settings-group">
+                            <div class="integration-item">
+                                <div class="integration-icon">
+                                    <i class="fab fa-gitlab"></i>
+                                </div>
+                                <div class="integration-info">
+                                    <h4>GitHub</h4>
+                                    <p>متكامل • https://gitlab.com</p>
+                                </div>
+                                <span class="integration-status connected">متصل</span>
+                            </div>
+                            <div class="integration-item">
+                                <div class="integration-icon">
+                                    <i class="fab fa-dropbox"></i>
+                                </div>
+                                <div class="integration-info">
+                                    <h4>Dropbox</h4>
+                                    <p>غير متصل</p>
+                                </div>
+                                <button class="btn btn-primary btn-small">ربط</button>
+                            </div>
+                            <div class="integration-item">
+                                <div class="integration-icon">
+                                    <i class="fab fa-slack"></i>
+                                </div>
+                                <div class="integration-info">
+                                    <h4>Slack</h4>
+                                    <p>غير متصل</p>
+                                </div>
+                                <button class="btn btn-primary btn-small">ربط</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon"><i class="fas fa-file-export"></i></span>
+                        <span class="logo-text">DWG Pro</span>
+                    </a>
+                    <p class="footer-description">
+                        منصة احترافية لتحويل ملفات DWG إلى PDF وإدارة المشاريع مع تكامل GitHub والمساعد الذكي.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-gitlab"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#converter">المحول</a></li>
+                        <li><a href="#batchProcessing">التحويل الجماعي</a></li>
+                        <li><a href="#ai-assistant">المساعد الذكي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>الخدمات</h4>
+                    <ul>
+                        <li><a href="#">تحويل DWG إلى PDF</a></li>
+                        <li><a href="#">تحويل جماعي</a></li>
+                        <li><a href="#">تكامل GitHub</a></li>
+                        <li><a href="#">المساعد الذكي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>الدعم</h4>
+                    <p><i class="fas fa-envelope"></i> support@dwgpro.com</p>
+                    <p><i class="fas fa-phone"></i> +966 12 345 6789</p>
+                    <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DWG Converter Pro. جميع الحقوق محفوظة.</p>
+                <div class="footer-legal">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">الشروط والأحكام</a>
+                    <a href="#">سياسة الحذف</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- إشعار سياسة الحذف التلقائي -->
+    <div class="auto-delete-notice" id="autoDeleteNotice">
+        <div class="notice-icon">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="notice-content">
+            <div class="notice-title">أمان ملفاتك</div>
+            <div class="notice-text">يتم حذف الملفات تلقائياً بعد 24 ساعة من الرفع لحماية خصوصيتك</div>
+        </div>
+        <button class="notice-close" id="closeDeleteNotice">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- قائمة الاختصارات -->
+    <div class="shortcuts-hint" id="shortcutsHint">
+        <i class="fas fa-keyboard"></i>
+        <span>الاختصارات</span>
+        <kbd>?</kbd>
+    </div>
+
+    <div class="shortcuts-overlay" id="shortcutsOverlay"></div>
+    <div class="keyboard-shortcuts-help" id="shortcutsHelp">
+        <div class="shortcuts-header">
+            <h3><i class="fas fa-keyboard"></i> اختصارات لوحة المفاتيح</h3>
+            <button class="shortcuts-close" id="closeShortcuts">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="shortcuts-list">
+            <div class="shortcut-item">
+                <div class="shortcut-keys">
+                    <span class="key">Ctrl</span>
+                    <span class="key">O</span>
+                </div>
+                <span class="shortcut-action">فتح نافذة الرفع</span>
+            </div>
+            <div class="shortcut-item">
+                <div class="shortcut-keys">
+                    <span class="key">Ctrl</span>
+                    <span class="key">Enter</span>
+                </div>
+                <span class="shortcut-action">بدء التحويل</span>
+            </div>
+            <div class="shortcut-item">
+                <div class="shortcut-keys">
+                    <span class="key">Ctrl</span>
+                    <span class="key">D</span>
+                </div>
+                <span class="shortcut-action">تبديل الوضع الداكن</span>
+            </div>
+            <div class="shortcut-item">
+                <div class="shortcut-keys">
+                    <span class="key">Ctrl</span>
+                    <span class="key">L</span>
+                </div>
+                <span class="shortcut-action">تبديل اللغة</span>
+            </div>
+            <div class="shortcut-item">
+                <div class="shortcut-keys">
+                    <span class="key">Esc</span>
+                </div>
+                <span class="shortcut-action">إغلاق النوافذ</span>
+            </div>
+            <div class="shortcut-item">
+                <div class="shortcut-keys">
+                    <span class="key">/</span>
+                </div>
+                <span class="shortcut-action">بحث سريع</span>
+            </div>
+            <div class="shortcut-item">
+                <div class="shortcut-keys">
+                    <span class="key">?</span>
+                </div>
+                <span class="shortcut-action">عرض الاختصارات</span>
+            </div>
+        </div>
+        <div class="shortcuts-footer">
+            <p>يمكنك تسريع عملك باستخدام هذه الاختصارات</p>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة للمشروع الجديد -->
+    <div class="modal" id="newProjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> مشروع جديد</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>اسم المشروع</label>
+                    <input type="text" placeholder="أدخل اسم المشروع">
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea placeholder="وصف المشروع..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>نوع المشروع</label>
+                    <select>
+                        <option>معماري</option>
+                        <option>إنشائي</option>
+                        <option>كهربائي</option>
+                        <option>ميكانيكي</option>
+                        <option>عام</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الخصوصية</label>
+                    <select>
+                        <option>عام</option>
+                        <option>خاص</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelProject">إلغاء</button>
+                <button class="btn btn-primary">إنشاء المشروع</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة عارض DWG -->
+    <div class="dwg-viewer-modal" id="dwgViewerModal">
+        <div class="dwg-viewer-content">
+            <div class="dwg-viewer-header">
+                <h3><i class="fas fa-eye"></i> <span id="viewerFileName">معاينة الملف</span></h3>
+                <div class="dwg-viewer-actions">
+                    <button class="btn-icon" title="تكبير" id="zoomInBtn">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="btn-icon" title="تصغير" id="zoomOutBtn">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="btn-icon" title="ملء الشاشة" id="fitToScreenBtn">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button class="btn-icon" title="تحميل" id="downloadDwgBtn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="modal-close" id="closeDwgViewer">&times;</button>
+                </div>
+            </div>
+            <div class="dwg-viewer-body">
+                <div class="dwg-layers-panel">
+                    <h4><i class="fas fa-layer-group"></i> الطبقات</h4>
+                    <div class="layers-list" id="layersList">
+                        <div class="layer-item active">
+                            <input type="checkbox" checked>
+                            <span>0 - Defpoints</span>
+                        </div>
+                        <div class="layer-item active">
+                            <input type="checkbox" checked>
+                            <span>A-ANNO-TEXT</span>
+                        </div>
+                        <div class="layer-item active">
+                            <input type="checkbox" checked>
+                            <span>A-ANNO-TEXT-NOTE</span>
+                        </div>
+                        <div class="layer-item">
+                            <input type="checkbox">
+                            <span>A-DOOR</span>
+                        </div>
+                        <div class="layer-item">
+                            <input type="checkbox">
+                            <span>A-WALL</span>
+                        </div>
+                        <div class="layer-item active">
+                            <input type="checkbox" checked>
+                            <span>A-WALL-EXTR</span>
+                        </div>
+                        <div class="layer-item active">
+                            <input type="checkbox" checked>
+                            <span>A-WINDOW</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dwg-canvas-container">
+                    <div class="dwg-canvas" id="dwgCanvas">
+                        <svg viewBox="0 0 800 600" id="dwgSvg">
+                            <rect x="50" y="50" width="700" height="500" fill="#ffffff" stroke="#667eea" stroke-width="2"/>
+                            <line x1="50" y1="100" x2="750" y2="100" stroke="#ddd" stroke-width="1"/>
+                            <line x1="50" y1="150" x2="750" y2="150" stroke="#ddd" stroke-width="1"/>
+                            <line x1="50" y1="200" x2="750" y2="200" stroke="#ddd" stroke-width="1"/>
+                            <line x1="100" y1="50" x2="100" y2="550" stroke="#ddd" stroke-width="1"/>
+                            <line x1="200" y1="50" x2="200" y2="550" stroke="#ddd" stroke-width="1"/>
+                            <line x1="350" y1="50" x2="350" y2="550" stroke="#ddd" stroke-width="1"/>
+                            <line x1="500" y1="50" x2="500" y2="550" stroke="#ddd" stroke-width="1"/>
+                            <line x1="650" y1="50" x2="650" y2="550" stroke="#ddd" stroke-width="1"/>
+                            <rect x="100" y="200" width="200" height="150" fill="none" stroke="#2563eb" stroke-width="3"/>
+                            <rect x="400" y="200" width="250" height="180" fill="none" stroke="#dc2626" stroke-width="3"/>
+                            <circle cx="200" cy="400" r="60" fill="none" stroke="#10b981" stroke-width="3"/>
+                            <polygon points="500,400 550,500 450,500" fill="none" stroke="#f59e0b" stroke-width="3"/>
+                            <text x="150" y="240" font-size="14" fill="#1a1a2e">غرفة المعيشة</text>
+                            <text x="450" y="240" font-size="14" fill="#1a1a2e">غرفة النوم الرئيسية</text>
+                            <text x="190" y="410" font-size="12" fill="#10b981">دورة مياه</text>
+                            <text x="460" y="470" font-size="12" fill="#f59e0b">شرفة</text>
+                            <line x1="100" y1="550" x2="100" y2="580" stroke="#667eea" stroke-width="2"/>
+                            <line x1="750" y1="550" x2="750" y2="580" stroke="#667eea" stroke-width="2"/>
+                            <text x="425" y="575" font-size="12" fill="#667eea">15.00 م</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="dwg-properties-panel">
+                    <h4><i class="fas fa-info-circle"></i> الخصائص</h4>
+                    <div class="property-item">
+                        <span class="prop-label">اسم الملف</span>
+                        <span class="prop-value" id="propFileName">مخطط_التصميم.dwg</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="prop-label">الحجم</span>
+                        <span class="prop-value" id="propFileSize">2.5 MB</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="prop-label">تاريخ الإنشاء</span>
+                        <span class="prop-value" id="propCreated">15/01/2026</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="prop-label">آخر تعديل</span>
+                        <span class="prop-value" id="propModified">اليوم</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="prop-label">عدد الطبقات</span>
+                        <span class="prop-value" id="propLayers">7</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="prop-label">الأبعاد</span>
+                        <span class="prop-value" id="propDimensions">800 × 600</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="prop-label">المقياس</span>
+                        <span class="prop-value" id="propScale">1:100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-bg-effects">
+            <div class="login-shape shape-1"></div>
+            <div class="login-shape shape-2"></div>
+            <div class="login-shape shape-3"></div>
+        </div>
+        <div class="login-container">
+            <button class="login-close" id="loginClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="login-header">
+                <div class="login-logo-wrapper">
+                    <div class="login-logo">
+                        <span class="logo-icon"><i class="fas fa-file-export"></i></span>
+                    </div>
+                    <div class="login-brand-text">
+                        <span class="logo-text">DWG Converter Pro</span>
+                        <span class="brand-tagline">منصة التحول الذكي</span>
+                    </div>
+                </div>
+                <h2 class="welcome-text">أهلاً بعودتك</h2>
+                <p class="welcome-subtitle">سجل دخولك للوصول إلى جميع الميزات المتقدمة</p>
+            </div>
+            
+            <div class="login-tabs-wrapper">
+                <div class="login-tabs">
+                    <button class="login-tab active" data-tab="login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>تسجيل الدخول</span>
+                    </button>
+                    <button class="login-tab" data-tab="register">
+                        <i class="fas fa-user-plus"></i>
+                        <span>إنشاء حساب</span>
+                    </button>
+                </div>
+                <div class="login-tab-indicator"></div>
+            </div>
+            
+            <div class="login-content">
+                <!-- نموذج تسجيل الدخول -->
+                <form class="login-form active" id="loginForm">
+                    <div class="form-group floating-group">
+                        <input type="email" id="loginEmail" placeholder=" " required>
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <span class="input-icon"><i class="fas fa-check-circle"></i></span>
+                    </div>
+                    
+                    <div class="form-group floating-group">
+                        <input type="password" id="loginPassword" placeholder=" " required>
+                        <label for="loginPassword"><i class="fas fa-lock"></i> كلمة المرور</label>
+                        <button type="button" class="toggle-password" data-target="loginPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            <span class="remember-text">تذكرني</span>
+                        </label>
+                        <a href="#" class="forgot-password">
+                            <i class="fas fa-question-circle"></i>
+                            نسيت كلمة المرور؟
+                        </a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full btn-login-submit">
+                        <span class="btn-text"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</span>
+                        <span class="btn-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            جاري تسجيل الدخول...
+                        </span>
+                    </button>
+                </form>
+                
+                <!-- نموذج إنشاء حساب -->
+                <form class="register-form" id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group floating-group">
+                            <input type="text" id="regFirstName" placeholder=" " required>
+                            <label for="regFirstName"><i class="fas fa-user"></i> الاسم الأول</label>
+                        </div>
+                        <div class="form-group floating-group">
+                            <input type="text" id="regLastName" placeholder=" " required>
+                            <label for="regLastName"><i class="fas fa-user"></i> الاسم الأخير</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group floating-group">
+                        <input type="email" id="regEmail" placeholder=" " required>
+                        <label for="regEmail"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <span class="input-status valid"><i class="fas fa-check"></i></span>
+                    </div>
+                    
+                    <div class="form-group floating-group">
+                        <input type="tel" id="regPhone" placeholder=" ">
+                        <label for="regPhone"><i class="fas fa-phone"></i> رقم الهاتف (اختياري)</label>
+                    </div>
+                    
+                    <div class="form-group floating-group password-strength">
+                        <input type="password" id="regPassword" placeholder=" " required>
+                        <label for="regPassword"><i class="fas fa-lock"></i> كلمة المرور</label>
+                        <button type="button" class="toggle-password" data-target="regPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <div class="password-strength-bar">
+                            <div class="strength-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group floating-group">
+                        <input type="password" id="regConfirmPassword" placeholder=" " required>
+                        <label for="regConfirmPassword"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
+                        <span class="input-status" id="confirmStatus"><i class="fas fa-check"></i></span>
+                        <button type="button" class="toggle-password" data-target="regConfirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <label class="terms-checkbox">
+                        <input type="checkbox" required id="acceptTerms">
+                        <span class="checkmark"></span>
+                        <span>أوافق على <a href="#">الشروط والأحكام</a> و <a href="#">سياسة الخصوصية</a></span>
+                    </label>
+                    
+                    <button type="submit" class="btn btn-primary btn-full btn-login-submit">
+                        <span class="btn-text"><i class="fas fa-user-plus"></i> إنشاء حساب جديد</span>
+                        <span class="btn-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            جاري إنشاء الحساب...
+                        </span>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="login-divider">
+                <span>أو تابع باستخدام</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="social-btn google" data-provider="google">
+                    <div class="social-icon">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <span>Google</span>
+                </button>
+                <button class="social-btn github" data-provider="github">
+                    <div class="social-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <span>GitHub</span>
+                </button>
+                <button class="social-btn gitlab" data-provider="gitlab">
+                    <div class="social-icon">
+                        <i class="fab fa-gitlab"></i>
+                    </div>
+                    <span>GitHub</span>
+                </button>
+            </div>
+            
+            <div class="login-footer">
+                <p>بإنشائك حساباً، فأنت توافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
