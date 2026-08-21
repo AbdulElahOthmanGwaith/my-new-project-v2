@@ -3,6 +3,18 @@
  * منصة احترافية لتحويل وإدارة المشاريع
  */
 
+function escapeHtml(value) {
+    const entities = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    };
+
+    return String(value).replace(/[&<>"']/g, character => entities[character]);
+}
+
 // ===================================
 // DOM Content Loaded
 // ===================================
@@ -219,7 +231,7 @@ function initFileUpload() {
                 <i class="fas fa-file-code"></i>
             </div>
             <div class="file-item-info">
-                <span class="file-name">${file.name}</span>
+                <span class="file-name">${escapeHtml(file.name)}</span>
                 <span class="file-size">${formatFileSize(file.size)}</span>
             </div>
             <div class="file-item-actions">
